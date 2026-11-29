@@ -65,6 +65,7 @@ from kemonodownloader.download_utils import (
     direct_url_for,
     extension_allowed,
     filename_from_url,
+    format_publish_date,
     forget_direct_url,
     is_missing_file_error,
     iter_post_file_entries,
@@ -286,10 +287,11 @@ class PostDetectionThread(QThread):
     log = pyqtSignal(str, str)
     error = pyqtSignal(str)
 
-    def __init__(self, url, post_titles_map, settings, date_range=None):
+    def __init__(self, url, post_titles_map, settings, date_range=None, post_dates_map=None):
         super().__init__()
         self.url = url
         self.post_titles_map = post_titles_map  # Shared dictionary to store post titles
+        self.post_dates_map = post_dates_map if post_dates_map is not None else {}
         self.settings = settings
         self.is_running = True
         self.domain_config = get_domain_config(url)
@@ -709,6 +711,15 @@ class PostDetectionThread(QThread):
                 self.post_titles_map[(service, creator_id, post_id)] = (
                     sanitize_filename(title)
                 )
+                # Keep the publish date alongside the title. The post dict is
+                # available here, so no extra API request is needed later when
+                # generating filenames.
+                for date_key in ("published", "added", "edited"):
+                    if post.get(date_key):
+                        self.post_dates_map[(service, creator_id, post_id)] = post[
+                            date_key
+                        ]
+                        break
 
             if not raw_post_count:
                 self.log.emit(
@@ -1287,6 +1298,7 @@ class CreatorDownloadThread(QThread):
         settings,
         max_concurrent=20,
         download_text=False,
+        post_dates_map=None,
     ):
         super().__init__()
         self.service = service
@@ -1308,6 +1320,7 @@ class CreatorDownloadThread(QThread):
         # Failed files the media server doesn't have (HTTP 404/410).
         self.unavailable_files = set()
         self.post_titles_map = post_titles_map
+        self.post_dates_map = post_dates_map or {}
         self.creator_name = None
         self.auto_rename_enabled = auto_rename_enabled
         self.post_file_counters = {}  # Track file counter per post for auto-rename
@@ -1464,6 +1477,7 @@ class CreatorDownloadThread(QThread):
         post_title_safe = sanitize_filename(
             self.post_titles_map.get(key, f"Post_{post_id}")
         )
+        published = format_publish_date(getattr(self, "post_dates_map", {}).get(key))
         context = {
             "post_id": post_id,
             "post_title": post_title_safe,
@@ -1473,20 +1487,27 @@ class CreatorDownloadThread(QThread):
             "creator_id": self.creator_id,
             "file_index": file_index + 1,
             "total_files": total_files,
+            "published": published,
         }
 
         # Get settings
         template = None
         strategy = "per_post"
+        use_publish_date = False
         try:
             if self.settings and getattr(self.settings, "settings_tab", None):
                 st = self.settings.settings_tab
                 template = st.get_creator_filename_template()
                 strategy = st.get_creator_folder_strategy()
+                # getattr keeps older settings test doubles working.
+                use_publish_date = getattr(
+                    st, "get_use_publish_date_in_filename", lambda: False
+                )()
         except Exception:
             # Fallback to defaults
             template = None
             strategy = "per_post"
+            use_publish_date = False
 
         if not template:
             template = "{post_id}_{orig_name}"
@@ -1507,6 +1528,11 @@ class CreatorDownloadThread(QThread):
             except Exception:
                 pass
             formatted = f"{context['post_id']}_{context['orig_name']}"
+
+        # Optionally prefix the publish date. If the chosen template already
+        # contains {published}, do not add it a second time.
+        if use_publish_date and published and "{published}" not in template:
+            formatted = f"{published}_{formatted}"
 
         # Apply auto-rename prefix if enabled (per-post counter)
         prefix = ""
@@ -2479,6 +2505,7 @@ class CreatorDownloaderTab(QWidget):
         self.checkbox_toggle_thread = None
         self._cancellation_thread = None
         self.post_titles_map = {}
+        self.post_dates_map = {}
         self.post_widget_cache = (
             {}
         )  # Maps post_title -> (item, widget) for O(1) lookups
@@ -3358,6 +3385,7 @@ class CreatorDownloaderTab(QWidget):
         # Set after construction so test doubles that only implement the
         # original three-argument constructor keep working.
         self.post_detection_thread.date_range = self.get_date_range()
+        self.post_detection_thread.post_dates_map = self.post_dates_map
         self.post_detection_thread.finished.connect(self.on_post_detection_finished)
         self.post_detection_thread.posts_batch.connect(self.on_posts_batch_received)
         self.post_detection_thread.log.connect(self.append_log_to_console)
@@ -4050,6 +4078,8 @@ class CreatorDownloaderTab(QWidget):
             settings.simultaneous_downloads,
             download_text=self.creator_download_text_check.isChecked(),
         )
+        # Set after construction so lightweight test doubles keep working.
+        thread.post_dates_map = getattr(self, "post_dates_map", {})
         thread.source_url = url
         thread.started_at = time.time()
         # For History: files of this creator the site only had previews of.

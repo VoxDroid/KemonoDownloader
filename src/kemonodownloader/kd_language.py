@@ -826,6 +826,24 @@ class KDLanguage:
                 "korean": "사용자 정의...",
                 "chinese-simplified": "自定义...",
             },
+            "tmpl_published_orig": {
+                "english": "Publish date + original name",
+                "japanese": "公開日 + 元ファイル名",
+                "korean": "게시 날짜 + 원본 파일명",
+                "chinese-simplified": "发布日期 + 原文件名",
+            },
+            "use_publish_date_in_filename": {
+                "english": "Use publish date in file names",
+                "japanese": "ファイル名に公開日を使用",
+                "korean": "파일 이름에 게시 날짜 사용",
+                "chinese-simplified": "在文件名中使用发布日期",
+            },
+            "tip_use_publish_date_in_filename": {
+                "english": "Prefix downloaded files with the post's publish date (YYYY-MM-DD).",
+                "japanese": "ダウンロードするファイル名の先頭に投稿日 (YYYY-MM-DD) を付けます。",
+                "korean": "다운로드 파일 이름 앞에 게시 날짜(YYYY-MM-DD)를 붙입니다.",
+                "chinese-simplified": "在下载文件名前加上作品发布日期（YYYY-MM-DD）。",
+            },
             "filename_template_help_title": {
                 "english": "Filename Template Help",
                 "japanese": "ファイル名テンプレートヘルプ",
@@ -833,10 +851,10 @@ class KDLanguage:
                 "chinese-simplified": "文件名模板 帮助",
             },
             "filename_template_help_text": {
-                "english": "You can use placeholders in templates:\n{post_title}, {post_id}, {orig_name}, {ext}, {creator_name}, {creator_id}, {file_index}, {total_files}\nExample: {post_title}-{post_id}-{orig_name}.\nIf a template errors, the fallback {post_id}_{orig_name} will be used.",
-                "japanese": "テンプレートではプレースホルダを使用できます:\n{post_title}, {post_id}, {orig_name}, {ext}, {creator_name}, {creator_id}, {file_index}, {total_files}\n例: {post_title}-{post_id}-{orig_name}。テンプレートでエラーが発生した場合、フォールバック {post_id}_{orig_name} が使用されます。",
-                "korean": "템플릿에서 자리 표시자를 사용할 수 있습니다:\n{post_title}, {post_id}, {orig_name}, {ext}, {creator_name}, {creator_id}, {file_index}, {total_files}\n예: {post_title}-{post_id}-{orig_name}. 오류가 발생하면 기본값 {post_id}_{orig_name} 가 사용됩니다.",
-                "chinese-simplified": "可以在模板中使用占位符:\n{post_title}, {post_id}, {orig_name}, {ext}, {creator_name}, {creator_id}, {file_index}, {total_files}\n示例: {post_title}-{post_id}-{orig_name}。如果模板出错，将使用回退 {post_id}_{orig_name}。",
+                "english": "You can use placeholders in templates:\n{post_title}, {post_id}, {orig_name}, {ext}, {creator_name}, {creator_id}, {file_index}, {total_files}, {published}\n{published} is the post's publish date as YYYY-MM-DD (empty if unavailable).\nExample: {post_title}-{post_id}-{orig_name}.\nIf a template errors, the fallback {post_id}_{orig_name} will be used.",
+                "japanese": "テンプレートではプレースホルダを使用できます:\n{post_title}, {post_id}, {orig_name}, {ext}, {creator_name}, {creator_id}, {file_index}, {total_files}, {published}\n{published} は投稿日の YYYY-MM-DD 形式です（取得できない場合は空）。\n例: {post_title}-{post_id}-{orig_name}。テンプレートでエラーが発生した場合、フォールバック {post_id}_{orig_name} が使用されます。",
+                "korean": "템플릿에서 자리 표시자를 사용할 수 있습니다:\n{post_title}, {post_id}, {orig_name}, {ext}, {creator_name}, {creator_id}, {file_index}, {total_files}, {published}\n{published}는 게시 날짜이며 YYYY-MM-DD 형식입니다(없으면 빈 값).\n예: {post_title}-{post_id}-{orig_name}. 오류가 발생하면 기본값 {post_id}_{orig_name} 가 사용됩니다.",
+                "chinese-simplified": "可以在模板中使用占位符:\n{post_title}, {post_id}, {orig_name}, {ext}, {creator_name}, {creator_id}, {file_index}, {total_files}, {published}\n{published} 是作品发布日期，格式为 YYYY-MM-DD（取不到时为空）。\n示例: {post_title}-{post_id}-{orig_name}。如果模板出错，将使用回退 {post_id}_{orig_name}。",
             },
             "filename_template_error": {
                 "english": "Filename template failed to format, using fallback: {0}",

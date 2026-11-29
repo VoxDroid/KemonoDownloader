@@ -44,6 +44,7 @@ from kemonodownloader.download_policy import (
 from kemonodownloader.download_utils import (
     DOWNLOAD_CHUNK_SIZE,
     ProgressTracker,
+    format_publish_date,
     rate_limit_gave_up,
     rate_limit_reporter,
     response_content_length,
@@ -189,6 +190,7 @@ class ThumbnailDetectionThread(QThread):
         self.mode = mode  # "post" or "creator"
         self.settings_tab = settings_tab
         self.is_cancelled = False
+        self.post_dates: dict = {}
 
     def cancel(self):
         self.is_cancelled = True
@@ -438,6 +440,12 @@ class ThumbnailDetectionThread(QThread):
         """
         post_id = str(post.get("id", "unknown"))
         post_title = post.get("title") or f"Post {post_id}"
+        if post_id != "unknown":
+            published = format_publish_date(
+                post.get("published") or post.get("added") or post.get("edited")
+            )
+            if published:
+                self.post_dates[post_id] = published
         thumb_urls: List[str] = []
 
         file_info = post.get("file")
@@ -486,6 +494,7 @@ class ThumbnailDownloadThread(QThread):
         folder_strategy: str = "single_folder",  # single_folder|per_post|by_file_type
         auto_rename: bool = True,
         download_text: bool = True,
+        post_dates_map=None,
     ):
         super().__init__()
         self.download_items = download_items
@@ -496,6 +505,7 @@ class ThumbnailDownloadThread(QThread):
         self.folder_strategy = folder_strategy
         self.auto_rename = auto_rename
         self.download_text = download_text
+        self.post_dates_map = post_dates_map or {}
         self.is_cancelled = False
         # Per-post file counters for auto-rename (shared across threads, protected by lock)
         self._post_file_counters: dict = {}
@@ -757,6 +767,19 @@ class ThumbnailDownloadThread(QThread):
                     f"{order}_{orig_filename}" if orig_filename else f"{order}.jpg"
                 )
 
+            # Optionally prefix the post publish date (shared setting).
+            use_publish_date = False
+            try:
+                st = getattr(self, "settings_tab", None)
+                use_publish_date = getattr(
+                    st, "get_use_publish_date_in_filename", lambda: False
+                )()
+            except Exception:
+                use_publish_date = False
+            publish_date = self.post_dates_map.get(post_id, "")
+            if use_publish_date and publish_date:
+                orig_filename = f"{publish_date}_{orig_filename}"
+
             filepath = self._get_save_path(
                 title,
                 post_id,
@@ -765,7 +788,9 @@ class ThumbnailDownloadThread(QThread):
                 user_id,
                 creator_name,
                 post_title,
-                override_filename=orig_filename if self.auto_rename else None,
+                override_filename=orig_filename
+                if (self.auto_rename or (use_publish_date and publish_date))
+                else None,
             )
             out_filename = os.path.basename(filepath)
 
@@ -1513,6 +1538,9 @@ class ThumbnailDownloaderTab(QWidget):
             folder_strategy=folder_strategy,
             auto_rename=self.auto_rename_check.isChecked(),
             download_text=self.download_text_check.isChecked(),
+            post_dates_map=getattr(self.detection_thread, "post_dates", {})
+            if getattr(self, "detection_thread", None)
+            else {},
         )
         self.download_thread.file_progress_updated.connect(self.on_file_progress)
         self.download_thread.overall_progress_updated.connect(self.on_overall_progress)

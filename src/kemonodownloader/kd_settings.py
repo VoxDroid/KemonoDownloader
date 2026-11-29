@@ -68,6 +68,7 @@ SETTING_LABELS = [
     ("api_request_max_retries", "api_request_max_retries"),
     ("creator_filename_template", "filename_template"),
     ("creator_folder_strategy", "folder_strategy"),
+    ("use_publish_date_in_filename", "use_publish_date_in_filename"),
     ("auto_check_updates", "auto_check_updates"),
     *[(key, label) for key, label, _default in LOG_LEVEL_SETTINGS.values()],
     ("language", "language"),
@@ -159,6 +160,7 @@ class SettingsTab(QWidget):
             # Creator downloader filename/folder customization
             "creator_filename_template": "{post_id}_{orig_name}",
             "creator_folder_strategy": "per_post",  # per_post|single_folder|by_file_type
+            "use_publish_date_in_filename": False,
             # Font setting
             "font": "JetBrains Mono",  # "JetBrains Mono", "Poppins"
             "theme": DEFAULT_THEME,  # a key of kd_theme.THEMES
@@ -264,6 +266,11 @@ class SettingsTab(QWidget):
             self.default_settings.get("creator_folder_strategy", "per_post"),
             type=str,
         )
+        settings_dict["use_publish_date_in_filename"] = self.qsettings.value(
+            "use_publish_date_in_filename",
+            self.default_settings.get("use_publish_date_in_filename", False),
+            type=bool,
+        )
         # Font setting
         settings_dict["font"] = self.qsettings.value(
             "font", self.default_settings.get("font", "JetBrains Mono"), type=str
@@ -311,6 +318,10 @@ class SettingsTab(QWidget):
         self.qsettings.setValue(
             "creator_folder_strategy",
             self.settings.get("creator_folder_strategy", "per_post"),
+        )
+        self.qsettings.setValue(
+            "use_publish_date_in_filename",
+            self.settings.get("use_publish_date_in_filename", False),
         )
         # Font setting
         self.qsettings.setValue(
@@ -470,6 +481,7 @@ class SettingsTab(QWidget):
             ("tmpl_posttitle_postid_orig", "{post_title}-{post_id}-{orig_name}"),
             ("tmpl_postid_posttitle", "{post_id}_{post_title}"),
             ("tmpl_index_posttitle", "{file_index}_{post_title}_{orig_name}"),
+            ("tmpl_published_orig", "{published}_{orig_name}"),
         ]
         for label_key, tpl in self._template_presets:
             self.creator_filename_combo.addItem(translate(label_key), tpl)
@@ -537,6 +549,18 @@ class SettingsTab(QWidget):
             )
         )
         creator_custom_layout.addWidget(self.creator_folder_strategy_combo, 1, 1)
+
+        # Prefix downloaded files with the post's publish date.
+        self.use_publish_date_checkbox = QCheckBox()
+        self.use_publish_date_checkbox.setChecked(
+            bool(self.temp_settings.get("use_publish_date_in_filename", False))
+        )
+        self.use_publish_date_checkbox.stateChanged.connect(
+            lambda state: self.update_temp_setting(
+                "use_publish_date_in_filename", bool(state)
+            )
+        )
+        creator_custom_layout.addWidget(self.use_publish_date_checkbox, 2, 0, 1, 3)
 
         self.creator_custom_group.setLayout(
             with_note(creator_custom_layout, "note_creator_settings")
@@ -875,6 +899,7 @@ class SettingsTab(QWidget):
         tip(self.api_request_max_retries_spinbox, "tip_api_retries")
         tip(self.creator_filename_combo, "tip_filename_template")
         tip(self.creator_folder_strategy_combo, "tip_folder_strategy")
+        tip(self.use_publish_date_checkbox, "tip_use_publish_date_in_filename")
         tip(self.auto_update_checkbox, "tip_auto_update")
         for level, key in (
             ("DEBUG", "tip_log_debug"),
@@ -961,7 +986,7 @@ class SettingsTab(QWidget):
             QMessageBox.information(
                 self,
                 "Template Help",
-                "Use placeholders like {post_title}, {post_id}, {orig_name}, {ext}, {creator_name}, {creator_id}, {file_index}, {total_files}",
+                "Use placeholders like {post_title}, {post_id}, {orig_name}, {ext}, {creator_name}, {creator_id}, {file_index}, {total_files}, {published}",
             )
 
     def browse_directory(self):
@@ -1590,6 +1615,7 @@ class SettingsTab(QWidget):
             combo,
             combo.lineEdit(),
             self.creator_folder_strategy_combo,
+            self.use_publish_date_checkbox,
             self.auto_update_checkbox,
             *self.log_level_checkboxes.values(),
             self.font_combo,
@@ -1635,6 +1661,9 @@ class SettingsTab(QWidget):
                 values.get("creator_folder_strategy", "per_post")
             )
             self.creator_folder_strategy_combo.setCurrentIndex(max(0, strategy))
+            self.use_publish_date_checkbox.setChecked(
+                bool(values.get("use_publish_date_in_filename", False))
+            )
             self.auto_update_checkbox.setChecked(values["auto_check_updates"])
             for level, (key, _label, default) in LOG_LEVEL_SETTINGS.items():
                 self.log_level_checkboxes[level].setChecked(
@@ -1695,6 +1724,12 @@ class SettingsTab(QWidget):
         self.creator_custom_group.setTitle(translate("creator_downloader_settings"))
         self.creator_custom_label.setText(translate("filename_template"))
         self.creator_folder_strategy_label.setText(translate("folder_strategy"))
+        self.use_publish_date_checkbox.setText(
+            translate("use_publish_date_in_filename")
+        )
+        self.use_publish_date_checkbox.setToolTip(
+            translate("tip_use_publish_date_in_filename")
+        )
 
         # Update template presets display (support language change)
         try:
@@ -1855,6 +1890,9 @@ class SettingsTab(QWidget):
 
     def get_creator_folder_strategy(self):
         return self.settings.get("creator_folder_strategy", "per_post")
+
+    def get_use_publish_date_in_filename(self):
+        return bool(self.settings.get("use_publish_date_in_filename", False))
 
     def get_font(self):
         return self.settings.get("font", "JetBrains Mono")

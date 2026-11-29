@@ -71,6 +71,7 @@ from kemonodownloader.download_utils import (
     extension_allowed,
     filename_from_url,
     forget_direct_url,
+    format_publish_date,
     is_missing_file_error,
     iter_post_file_entries,
     md5_file,
@@ -1237,6 +1238,7 @@ class DownloadThread(QThread):
         # Files the media server doesn't have (HTTP 404/410); not retried.
         self.unavailable_files = set()
         self.post_title = None  # Store post title
+        self.post_publish_date = ""  # YYYY-MM-DD, filled by fetch_post_info
         self.auto_rename = auto_rename
         self.download_text = download_text
         self.post_content = ""
@@ -1273,6 +1275,9 @@ class DownloadThread(QThread):
                     post.get("title", f"Post_{post_id}")
                 )
                 self.post_content = post.get("content", "")
+                self.post_publish_date = format_publish_date(
+                    post.get("published") or post.get("added") or post.get("edited")
+                )
             else:
                 if response is not None and is_rate_limited(response):
                     _log_rate_limit_gave_up(
@@ -1356,6 +1361,20 @@ class DownloadThread(QThread):
             file_extension = os.path.splitext(filename)[1]
             base_name = os.path.splitext(filename)[0]
             filename = f"{file_index + 1}_{base_name}{file_extension}"
+
+        # Optionally prefix the publish date (shared setting with creator tab).
+        use_publish_date = False
+        try:
+            settings_tab = getattr(self.settings, "settings_tab", None)
+            use_publish_date = getattr(
+                settings_tab, "get_use_publish_date_in_filename", lambda: False
+            )()
+        except Exception:
+            use_publish_date = False
+        if use_publish_date and getattr(self, "post_publish_date", ""):
+            file_extension = os.path.splitext(filename)[1]
+            base_name = os.path.splitext(filename)[0]
+            filename = f"{self.post_publish_date}_{base_name}{file_extension}"
 
         full_path = os.path.join(post_folder, safe_local_filename(filename))
         url_hash = hashlib.md5(file_url.encode()).hexdigest()

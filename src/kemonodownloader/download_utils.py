@@ -102,6 +102,17 @@ def parse_post_datetime(value: Any) -> Optional[datetime.datetime]:
     return parsed.replace(tzinfo=None)
 
 
+def format_publish_date(value: Any) -> str:
+    """Return a filesystem-safe ``YYYY-MM-DD`` publish date, or an empty string.
+
+    Used by filename generation so a missing or malformed date never breaks
+    a download.  Time-of-day is intentionally dropped: it keeps filenames
+    short and avoids platform-specific forbidden characters such as ``:``.
+    """
+    parsed = parse_post_datetime(value)
+    return parsed.strftime("%Y-%m-%d") if parsed else ""
+
+
 def post_in_date_range(
     post: Any,
     start_date: Optional[datetime.date],
