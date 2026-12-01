@@ -91,7 +91,7 @@
 > [!IMPORTANT]
 > **KemonoDownloader is now a legacy project. Version 5.16.0 is its final release.**
 >
-> Its successor is **[Pawchive Downloader](https://github.com/VoxDroid/PawchiveDownloader)**, rebuilt from scratch as a native desktop app for Windows, macOS and Linux. It downloads from Pawchive, Kemono and Coomer like KemonoDownloader does, also follows the Mega, Google Drive, Dropbox, Pixeldrain, GoFile and MediaFire links that posts share, and is a download of about 6 MB instead of 54 to 82 MB. Official builds are on [Ko-fi](https://ko-fi.com/izeno).
+> Its successor is **[Pawchive Downloader](https://github.com/VoxDroid/PawchiveDownloader)**, rebuilt from scratch as a native desktop app for Windows, macOS and Linux. It downloads from Pawchive, Kemono and Coomer like KemonoDownloader does, also follows the Mega, Google Drive, Dropbox, Pixeldrain, GoFile and MediaFire links that posts share, keeps an offline Library of everything you downloaded, comes with its own browser extension, and is a download of about 6 MB instead of 54 to 82 MB. Official builds are on [Ko-fi](https://ko-fi.com/izeno).
 >
 > KemonoDownloader stays available and open source, but it gets no new features or site updates. See [Moving to Pawchive Downloader](#moving-to-pawchive-downloader) for why and how the two compare.
 
@@ -106,7 +106,9 @@ Pawchive Downloader keeps what KemonoDownloader does well, including the polite 
 - **Much smaller and native:** a Windows download of about 6 MB, with a setup installer, MSI and portable build for Windows, one universal DMG for Apple Silicon and Intel Macs, and an AppImage, deb and rpm for Linux.
 - **More than the three sites:** files that posts share on Mega (decrypted on your computer), Google Drive, Dropbox, Pixeldrain, GoFile and MediaFire are downloaded with the post, and ZIP archives can be unpacked with the passwords the post mentions.
 - **Downloads that don't get stuck:** every file resumes after a pause, a dropped connection or a restart, is checked against the site's SHA-256, and is retried later by itself if it fails. Dead Kemono and Coomer media servers are noticed before a download starts, with the choice to cancel, take thumbnails instead, or queue the full files for later.
-- **Keeping up with creators:** creator search by name, a watchlist that checks for new posts and can download them automatically, read markers, statistics and a check that finds deleted or moved files.
+- **Keeping up with creators:** creator search by name, a watchlist that checks for new posts and can download them automatically, read markers, statistics, and files you deleted from disk downloaded again by themselves.
+- **Your downloads at hand:** an offline Library of every image and video in your download folders, by creator and post, with zoom, full screen, a slideshow and video playback.
+- **A browser extension that works with it:** [Pawchive Downloader for the browser](https://github.com/VoxDroid/PawchiveDownloader-BrowserExtension) (Chrome, Edge and Firefox) adds a download panel to every post and creator page and, once paired with a six-digit code, hands its downloads to the app.
 - **Actively developed:** new features and site updates go into Pawchive Downloader from now on.
 
 <p align="center">
@@ -115,20 +117,20 @@ Pawchive Downloader keeps what KemonoDownloader does well, including the polite 
 
 ### $\color{#90a4ae}{\sf{\text{KemonoDownloader and Pawchive Downloader Compared}}}$ <a name="kemonodownloader-and-pawchive-downloader-compared"></a>
 
-| | KemonoDownloader 5.16.0 (legacy) | Pawchive Downloader 2.0.0 |
+| | KemonoDownloader 5.16.0 (legacy) | Pawchive Downloader 2.1.2 |
 | :--- | :--- | :--- |
 | **Status** | Final release; fixes only if something is badly broken | Actively developed |
 | **Built with** | Python and PyQt6 | Rust and Svelte (Tauri), native app |
-| **Windows download** | 54 MB portable EXE, 82 MB MSI | About 6.4 MB (zip) |
+| **Windows download** | 54 MB portable EXE, 82 MB MSI | 5.6 MB setup, 7.2 MB portable (zips) |
 | **Installers** | MSI, portable EXE, DMG for Apple Silicon and for Intel, deb, rpm, Arch package | Setup EXE, MSI, portable, universal DMG, AppImage, deb, rpm |
 | **Sites** | Kemono, Coomer, Pawchive | Kemono, Coomer, Pawchive, and old kemono.su and coomer.su links |
 | **Finding creators** | Paste a link | Paste a link, or search creators by name (about 100,000 on Pawchive) |
-| **Before downloading** | List a post's files with previews; list a creator's posts | Browse posts with thumbnails, creators with banner and linked accounts, recent posts per site, and an image viewer |
-| **Mega, Google Drive, Dropbox, Pixeldrain, GoFile, MediaFire** | No | Yes, Mega decrypted on your computer |
+| **Before downloading** | List a post's files with previews; list a creator's posts | Browse posts with thumbnails, creators with banner and linked accounts, and recent posts per site, with Back and forward; an image and video viewer with zoom and full screen |
+| **Mega, Google Drive, Dropbox, Pixeldrain, GoFile, MediaFire** | No | Yes, Mega decrypted and checked on your computer |
 | **ZIP archives** | Saved as they are | Optionally unpacked, trying the passwords the post mentions |
 | **Download formats** | Separate files | Separate files, one ZIP per post, or thumbnails only |
 | **Interrupted downloads** | Partial file removed and downloaded again | Resumed from where they stopped, even after a restart |
-| **File checks** | Size checked against what the server announced; duplicates skipped by URL | SHA-256 of every file; duplicates skipped by content across posts, creators and sites |
+| **File checks** | Size checked against what the server announced; duplicates skipped by URL | SHA-256 of every file; duplicates skipped by content across posts, creators and sites, and files you deleted downloaded again |
 | **Dead media servers** | Separate Thumbnail Downloader tab | Checked before each download: cancel, thumbnails instead, or queue for later |
 | **Preview-only Pawchive files** | Recognised and skipped, or preview saved | Full file fetched through the post's temporary link |
 | **Failed files** | Retried right away, then given up | Retried right away, then again by themselves after 15 minutes to 3 hours |
@@ -138,12 +140,14 @@ Pawchive Downloader keeps what KemonoDownloader does well, including the polite 
 | **Post text and metadata** | Post description (Thumbnail tab) | Description as text or HTML, `post.json`, outside links and passwords, comments, announcements |
 | **Watchlist** | No | Scheduled checks, notifications, automatic downloads |
 | **History and favorites** | Yes | Yes, plus statistics and a check for deleted or moved files |
+| **Looking through your downloads** | Open the folder | An offline Library by creator and post, with zoom, full screen, a slideshow and video playback |
+| **Browser extension** | A standalone extension for single posts (no longer updated) | [Its own extension](https://github.com/VoxDroid/PawchiveDownloader-BrowserExtension) for Chrome, Edge and Firefox, paired with the app |
 | **Running in the background** | No | Tray, start at sign-in, notifications, quit, sleep or shut down when done |
 | **Scheduling and limits** | No | Download window (for example at night), speed limit, free-space guard, keep awake |
 | **Proxy and Tor** | Custom proxy or Tor, with a built-in verified Tor download | System proxy, custom HTTP, HTTPS or SOCKS5 proxy, or Tor |
 | **Portable mode and backup** | Portable EXE; settings kept in your user account | `data` folder next to the program; backup and restore of settings, watchlist, favorites and history |
 | **Languages** | 4 | 9 |
-| **Themes** | 5 dark themes | 6 themes including Light, Match system, and accent colors |
+| **Themes** | 5 dark themes | 6 themes including Light, Match system, and accent colors; a blur for sharing the screen |
 
 ### $\color{#90a4ae}{\sf{\text{What Happens to KemonoDownloader}}}$ <a name="what-happens-to-kemonodownloader"></a>
 
@@ -178,14 +182,14 @@ We strongly encourage users to:
 
 ### $\color{#90a4ae}{\sf{\text{Site Availability Status}}}$ <a name="site-availability-status"></a>
 
-As of **August 01, 2026**, primary full-resolution media download servers for **Kemono.cr** and **Coomer.st** may experience downtime, rotation, or outages. To ensure users can always archive content, **Pawchive.pw** serves as an alternative full-resolution media source, and the new **Thumbnail Downloader** tab has been introduced. Because thumbnail delivery servers (`img.kemono.cr`, `img.coomer.st`, `img.pawchive.pw`) remain active and operational during media server outages, the Thumbnail Downloader tab allows users to continue downloading post preview images and post text descriptions (`desc_{post_id}.txt`), providing a working fallback option (albeit at thumbnail resolution).
+As of **December 1, 2026**, primary full-resolution media download servers for **Kemono.cr** and **Coomer.st** may experience downtime, rotation, or outages. To ensure users can always archive content, **Pawchive.pw** serves as an alternative full-resolution media source, and the new **Thumbnail Downloader** tab has been introduced. Because thumbnail delivery servers (`img.kemono.cr`, `img.coomer.st`, `img.pawchive.pw`) remain active and operational during media server outages, the Thumbnail Downloader tab allows users to continue downloading post preview images and post text descriptions (`desc_{post_id}.txt`), providing a working fallback option (albeit at thumbnail resolution).
 
 | Site / Server | Status | Last Checked |
 | :--- | :---: | :--- |
-| [Kemono.cr Media Server](https://kemono.cr) | 🔴 Intermittent / Unavailable | November 13, 2026 |
-| [Coomer.st Media Server](https://coomer.st) | 🔴 Intermittent / Unavailable | November 13, 2026 |
-| [Pawchive.pw Media Server](https://pawchive.pw) | 🟢 Available | November 13, 2026 |
-| Thumbnail Delivery Servers (`img.*`) | 🟢 Available | November 13, 2026 |
+| [Kemono.cr Media Server](https://kemono.cr) | 🔴 Unavailable | December 1, 2026 |
+| [Coomer.st Media Server](https://coomer.st) | 🔴 Unavailable | December 1, 2026 |
+| [Pawchive.pw Media Server](https://pawchive.pw) | 🟢 Available | December 1, 2026 |
+| Thumbnail Delivery Servers (`img.*`) | 🟢 Available | December 1, 2026 |
 
 *Note: Status reflects the availability of backend media download servers. Front-end availability and thumbnail servers may vary.*
 
@@ -332,6 +336,9 @@ KemonoDownloader offers a comprehensive set of features designed to efficiently 
 | **Ethical Design** | Promotes legal and responsible content access |
 
 ## $\color{#546e7a}{\sf{\text{Browser Extension}}}$ <a name="browser-extension"></a>
+
+> [!NOTE]
+> This extension is part of the legacy project and is no longer updated. Its successor is **[Pawchive Downloader for the browser](https://github.com/VoxDroid/PawchiveDownloader-BrowserExtension)** for Chrome, Edge and Firefox: a download panel on every Pawchive, Kemono and Coomer post and creator page, whole creators, a watchlist and favorites, and, once paired, downloads handed to Pawchive Downloader.
 
 KemonoDownloader also includes a **standalone browser extension** that provides an alternative way to download content directly from your browser. This extension works independently from the desktop application and offers a streamlined experience for individual post downloads.
 
