@@ -91,7 +91,7 @@
 > [!IMPORTANT]
 > **KemonoDownloader is now a legacy project. Version 5.16.0 is its final release.**
 >
-> Its successor is **[Pawchive Downloader](https://github.com/VoxDroid/PawchiveDownloader)**, rebuilt from scratch as a native desktop app for Windows, macOS and Linux. It downloads from Pawchive, Kemono and Coomer like KemonoDownloader does, also follows the Mega, Google Drive, Dropbox, Pixeldrain, GoFile and MediaFire links that posts share, keeps an offline Library of everything you downloaded, comes with its own browser extension, and is a download of about 6 MB instead of 54 to 82 MB. Official builds are on [Ko-fi](https://ko-fi.com/izeno).
+> Its successor is **[Pawchive Downloader](https://github.com/VoxDroid/PawchiveDownloader)**, rebuilt from scratch as a native desktop app for Windows, macOS and Linux that also runs on Android phones and tablets. It downloads from Pawchive, Kemono and Coomer like KemonoDownloader does, also follows the Mega, Google Drive, Dropbox, Pixeldrain, GoFile and MediaFire links that posts share, keeps an offline Library of everything you downloaded, comes with its own browser extension, and is a download of about 6 MB instead of 54 to 82 MB. Official builds are on [Ko-fi](https://ko-fi.com/izeno).
 >
 > KemonoDownloader stays available and open source, but it gets no new features or site updates. See [Moving to Pawchive Downloader](#moving-to-pawchive-downloader) for why and how the two compare.
 
@@ -103,7 +103,7 @@ KemonoDownloader began as a small PyQt6 app for Kemono and grew tab by tab, rele
 
 Pawchive Downloader keeps what KemonoDownloader does well, including the polite request limits it introduced, and adds what it never had:
 
-- **Much smaller and native:** a Windows download of about 6 MB, with a setup installer, MSI and portable build for Windows, one universal DMG for Apple Silicon and Intel Macs, and an AppImage, deb and rpm for Linux.
+- **Much smaller and native:** a Windows download of about 6 MB, with a setup installer, MSI and portable build for Windows, one universal DMG for Apple Silicon and Intel Macs, an AppImage, deb and rpm for Linux, and an APK for Android (8.0 and newer, 64-bit and 32-bit ARM).
 - **More than the three sites:** files that posts share on Mega (decrypted on your computer), Google Drive, Dropbox, Pixeldrain, GoFile and MediaFire are downloaded with the post, and ZIP archives can be unpacked with the passwords the post mentions.
 - **Downloads that don't get stuck:** every file resumes after a pause, a dropped connection or a restart, is checked against the site's SHA-256, and is retried later by itself if it fails. Dead Kemono and Coomer media servers are noticed before a download starts, with the choice to cancel, take thumbnails instead, or queue the full files for later.
 - **Keeping up with creators:** creator search by name, a watchlist that checks for new posts and can download them automatically, read markers, statistics, and files you deleted from disk downloaded again by themselves.
@@ -117,12 +117,12 @@ Pawchive Downloader keeps what KemonoDownloader does well, including the polite 
 
 ### $\color{#90a4ae}{\sf{\text{KemonoDownloader and Pawchive Downloader Compared}}}$ <a name="kemonodownloader-and-pawchive-downloader-compared"></a>
 
-| | KemonoDownloader 5.16.0 (legacy) | Pawchive Downloader 2.1.2 |
+| | KemonoDownloader 5.16.0 (legacy) | Pawchive Downloader 2.3.0 |
 | :--- | :--- | :--- |
 | **Status** | Final release; fixes only if something is badly broken | Actively developed |
 | **Built with** | Python and PyQt6 | Rust and Svelte (Tauri), native app |
-| **Windows download** | 54 MB portable EXE, 82 MB MSI | 5.6 MB setup, 7.2 MB portable (zips) |
-| **Installers** | MSI, portable EXE, DMG for Apple Silicon and for Intel, deb, rpm, Arch package | Setup EXE, MSI, portable, universal DMG, AppImage, deb, rpm |
+| **Windows download** | 54 MB portable EXE, 82 MB MSI | 5.9 MB setup, 7.5 MB portable (zips) |
+| **Installers** | MSI, portable EXE, DMG for Apple Silicon and for Intel, deb, rpm, Arch package | Setup EXE, MSI, portable, universal DMG, AppImage, deb, rpm, Android APK |
 | **Sites** | Kemono, Coomer, Pawchive | Kemono, Coomer, Pawchive, and old kemono.su and coomer.su links |
 | **Finding creators** | Paste a link | Paste a link, or search creators by name (about 100,000 on Pawchive) |
 | **Before downloading** | List a post's files with previews; list a creator's posts | Browse posts with thumbnails, creators with banner and linked accounts, and recent posts per site, with Back and forward; an image and video viewer with zoom and full screen |
@@ -141,20 +141,21 @@ Pawchive Downloader keeps what KemonoDownloader does well, including the polite 
 | **Watchlist** | No | Scheduled checks, notifications, automatic downloads |
 | **History and favorites** | Yes | Yes, plus statistics and a check for deleted or moved files |
 | **Looking through your downloads** | Open the folder | An offline Library by creator and post, with zoom, full screen, a slideshow and video playback |
+| **Organizing files you already have** | No | Tools > Organize downloaded files renames and moves them into the folder and file names from Settings, also files saved by KemonoDownloader and other downloaders: recognised by their SHA-256, every move shown first, nothing overwritten, and a run can be undone |
 | **Browser extension** | A standalone extension for single posts (no longer updated) | [Its own extension](https://github.com/VoxDroid/PawchiveDownloader-BrowserExtension) for Chrome, Edge and Firefox, paired with the app |
 | **Running in the background** | No | Tray, start at sign-in, notifications, quit, sleep or shut down when done |
 | **Scheduling and limits** | No | Download window (for example at night), speed limit, free-space guard, keep awake |
 | **Proxy and Tor** | Custom proxy or Tor, with a built-in verified Tor download | System proxy, custom HTTP, HTTPS or SOCKS5 proxy, or Tor |
 | **Portable mode and backup** | Portable EXE; settings kept in your user account | `data` folder next to the program; backup and restore of settings, watchlist, favorites and history |
 | **Languages** | 4 | 9 |
-| **Themes** | 5 dark themes | 6 themes including Light, Match system, and accent colors; a blur for sharing the screen |
+| **Themes** | 5 dark themes | 6 themes including Light, Match system, and accent colors; six hand-drawn looks (Night ink, Sketchbook, Riso print, Blueprint, Neon, Sticker pack); a blur for sharing the screen |
 
 ### $\color{#90a4ae}{\sf{\text{What Happens to KemonoDownloader}}}$ <a name="what-happens-to-kemonodownloader"></a>
 
 - The source code, the releases and the 5.16.0 builds stay available, and the app keeps working as long as the sites don't change in ways that break it.
 - There will be no new features or site updates. Issues and pull requests may still be looked at, but fixes are unlikely unless something is badly broken.
 - Monthly supporters on Ko-fi get Pawchive Downloader builds as part of their support.
-- To switch, install Pawchive Downloader and point it at the same download folder. The two apps keep their settings, history and favorites separately, so nothing is moved over automatically.
+- To switch, install Pawchive Downloader and point it at the same download folder. The two apps keep their settings, history and favorites separately, so those are not moved over. Then Tools > Organize downloaded files in Pawchive Downloader can sort KemonoDownloader's downloads into its own folder and file names: it shows every move before anything happens, never overwrites a file, and can undo the run.
 
 ## $\color{#546e7a}{\sf{\text{Important Notices}}}$ <a name="important-notices"></a>
 

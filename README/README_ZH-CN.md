@@ -91,7 +91,7 @@
 > [!IMPORTANT]
 > **KemonoDownloader 现已成为遗留项目。5.16.0 是它的最后一个版本。**
 >
-> 它的继任者是 **[Pawchive Downloader](https://github.com/VoxDroid/PawchiveDownloader)**，作为面向 Windows、macOS 和 Linux 的原生桌面应用从零重写。它像 KemonoDownloader 一样从 Pawchive、Kemono 和 Coomer 下载，还会跟进帖子中分享的 Mega、Google Drive、Dropbox、Pixeldrain、GoFile 和 MediaFire 链接，提供可离线浏览所有已下载内容的媒体库和专属浏览器扩展，下载大小约 6 MB，而不是 54 到 82 MB。官方构建版本在 [Ko-fi](https://ko-fi.com/izeno) 上提供。
+> 它的继任者是 **[Pawchive Downloader](https://github.com/VoxDroid/PawchiveDownloader)**，作为面向 Windows、macOS 和 Linux 的原生桌面应用从零重写，也能在 Android 手机和平板上运行。它像 KemonoDownloader 一样从 Pawchive、Kemono 和 Coomer 下载，还会跟进帖子中分享的 Mega、Google Drive、Dropbox、Pixeldrain、GoFile 和 MediaFire 链接，提供可离线浏览所有已下载内容的媒体库和专属浏览器扩展，下载大小约 6 MB，而不是 54 到 82 MB。官方构建版本在 [Ko-fi](https://ko-fi.com/izeno) 上提供。
 >
 > KemonoDownloader 将继续公开并保持开源，但不再有新功能或站点适配更新。迁移的原因以及两款应用的对比，请参阅[迁移到 Pawchive Downloader](#moving-to-pawchive-downloader)。
 
@@ -103,7 +103,7 @@ KemonoDownloader 最初是一个面向 Kemono 的小型 PyQt6 应用，随着一
 
 Pawchive Downloader 保留了 KemonoDownloader 的优点，包括它引入的礼貌请求限制，并加入了它从未有过的功能：
 
-- **更小、更原生：** Windows 下载约 6 MB，提供 Windows 的安装程序、MSI 和便携版，一个同时适用于 Apple Silicon 和 Intel Mac 的通用 DMG，以及 Linux 的 AppImage、deb 和 rpm。
+- **更小、更原生：** Windows 下载约 6 MB，提供 Windows 的安装程序、MSI 和便携版，一个同时适用于 Apple Silicon 和 Intel Mac 的通用 DMG，Linux 的 AppImage、deb 和 rpm，以及 Android（8.0 及以上，64 位和 32 位 ARM）的 APK。
 - **不止三个站点：** 帖子中分享的 Mega（在你的电脑上解密）、Google Drive、Dropbox、Pixeldrain、GoFile 和 MediaFire 文件会随帖子一起下载，ZIP 压缩包可以用帖子中提到的密码解压。
 - **不会卡住的下载：** 每个文件在暂停、断线或重启后都能继续，并按站点提供的 SHA-256 校验，失败后会自动稍后重试。Kemono 和 Coomer 的媒体服务器宕机会在下载开始前被发现，你可以选择取消、改为下载缩略图，或将完整文件排队稍后下载。
 - **追踪创作者：** 按名称搜索创作者，检查新帖子并可自动下载的关注列表，已读标记，统计，以及自动重新下载你从磁盘删除的文件。
@@ -117,12 +117,12 @@ Pawchive Downloader 保留了 KemonoDownloader 的优点，包括它引入的礼
 
 ### KemonoDownloader 与 Pawchive Downloader 对比 <a name="kemonodownloader-and-pawchive-downloader-compared"></a>
 
-| | KemonoDownloader 5.16.0（遗留） | Pawchive Downloader 2.1.2 |
+| | KemonoDownloader 5.16.0（遗留） | Pawchive Downloader 2.3.0 |
 | :--- | :--- | :--- |
 | **状态** | 最终版本；除非严重损坏否则不再修复 | 积极开发中 |
 | **构建技术** | Python 与 PyQt6 | Rust 与 Svelte（Tauri），原生应用 |
-| **Windows 下载** | 便携 EXE 54 MB，MSI 82 MB | 安装程序 5.6 MB，便携版 7.2 MB（zip） |
-| **安装包** | MSI、便携 EXE、Apple Silicon 与 Intel 各一个 DMG、deb、rpm、Arch 软件包 | 安装 EXE、MSI、便携版、通用 DMG、AppImage、deb、rpm |
+| **Windows 下载** | 便携 EXE 54 MB，MSI 82 MB | 安装程序 5.9 MB，便携版 7.5 MB（zip） |
+| **安装包** | MSI、便携 EXE、Apple Silicon 与 Intel 各一个 DMG、deb、rpm、Arch 软件包 | 安装 EXE、MSI、便携版、通用 DMG、AppImage、deb、rpm、Android APK |
 | **站点** | Kemono、Coomer、Pawchive | Kemono、Coomer、Pawchive，以及旧的 kemono.su 和 coomer.su 链接 |
 | **查找创作者** | 粘贴链接 | 粘贴链接，或按名称搜索创作者（仅 Pawchive 就有约 100,000 位） |
 | **下载之前** | 列出帖子的文件及预览；列出创作者的帖子 | 浏览带缩略图的帖子、带横幅和关联账号的创作者，以及各站点的最新帖子，支持后退和前进；支持缩放和全屏的图片与视频查看器 |
@@ -141,20 +141,21 @@ Pawchive Downloader 保留了 KemonoDownloader 的优点，包括它引入的礼
 | **关注列表** | 无 | 定时检查、通知、自动下载 |
 | **历史和收藏** | 有 | 有，另有统计以及对已删除或已移动文件的检查 |
 | **浏览你的下载** | 打开文件夹 | 按创作者和帖子浏览的离线媒体库，支持缩放、全屏、幻灯片和视频播放 |
+| **整理已有的文件** | 无 | 工具中的“整理已下载的文件”按设置中的文件夹和文件名重命名并移动它们，包括 KemonoDownloader 和其他下载器保存的文件；按 SHA-256 识别，每次移动都先列出，绝不覆盖，整理可以撤销 |
 | **浏览器扩展** | 用于单个帖子的独立扩展（不再更新） | 适用于 Chrome、Edge 和 Firefox 的[专属扩展](https://github.com/VoxDroid/PawchiveDownloader-BrowserExtension)，与应用配对 |
 | **后台运行** | 无 | 托盘、登录时启动、通知、完成后退出、睡眠或关机 |
 | **计划与限制** | 无 | 下载时段（例如夜间）、限速、可用空间保护、防止休眠 |
 | **代理与 Tor** | 自定义代理或 Tor，内置经校验的 Tor 下载 | 系统代理、自定义 HTTP、HTTPS 或 SOCKS5 代理，或 Tor |
 | **便携模式与备份** | 便携 EXE；设置保存在你的用户账户中 | 程序旁的 `data` 文件夹；设置、关注列表、收藏和历史的备份与恢复 |
 | **语言** | 4 | 9 |
-| **主题** | 5 个深色主题 | 6 个主题，包括浅色、跟随系统和强调色；用于共享屏幕的模糊 |
+| **主题** | 5 个深色主题 | 6 个主题，包括浅色、跟随系统和强调色；六种手绘风格（夜墨、速写本、孔版印刷、蓝图、霓虹、贴纸）；用于共享屏幕的模糊 |
 
 ### KemonoDownloader 之后会怎样 <a name="what-happens-to-kemonodownloader"></a>
 
 - 源代码、各版本以及 5.16.0 的构建会继续公开，只要站点没有以破坏其运行的方式改变，应用就能继续使用。
 - 不会再有新功能或站点适配更新。Issue 和拉取请求可能仍会被查看，但除非严重损坏，否则不太可能修复。
 - Ko-fi 的月度支持者会在支持中获得 Pawchive Downloader 的构建版本。
-- 要切换，请安装 Pawchive Downloader 并指向同一个下载文件夹。两款应用分别保存各自的设置、历史和收藏，因此不会自动迁移任何内容。
+- 要切换，请安装 Pawchive Downloader 并指向同一个下载文件夹。两款应用分别保存各自的设置、历史和收藏，因此这些不会迁移过去。之后可以用 Pawchive Downloader 工具中的“整理已下载的文件”，把 KemonoDownloader 的下载整理成 Pawchive Downloader 的文件夹和文件名：任何操作之前都会显示每一次移动，绝不覆盖文件，整理也可以撤销。
 
 ## 重要通知 <a name="important-notices"></a>
 
