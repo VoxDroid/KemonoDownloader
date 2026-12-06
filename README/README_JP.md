@@ -91,7 +91,7 @@
 > [!IMPORTANT]
 > **KemonoDownloader はレガシープロジェクトになりました。バージョン 5.16.0 が最後のリリースです。**
 >
-> 後継は **[Pawchive Downloader](https://github.com/VoxDroid/PawchiveDownloader)** です。Windows、macOS、Linux 向けのネイティブデスクトップアプリとして一から作り直されました。KemonoDownloader と同じく Pawchive、Kemono、Coomer からダウンロードでき、さらに投稿で共有された Mega、Google Drive、Dropbox、Pixeldrain、GoFile、MediaFire のリンクにも対応し、ダウンロードしたすべてをオフラインで見られるライブラリと専用のブラウザ拡張機能を備え、ダウンロードサイズは 54〜82 MB から約 6 MB になりました。公式ビルドは [Ko-fi](https://ko-fi.com/izeno) で入手できます。
+> 後継は **[Pawchive Downloader](https://github.com/VoxDroid/PawchiveDownloader)** です。Windows、macOS、Linux 向けのネイティブデスクトップアプリとして一から作り直され、Android のスマートフォンとタブレットでも動作します。KemonoDownloader と同じく Pawchive、Kemono、Coomer からダウンロードでき、さらに投稿で共有された Mega、Google Drive、Dropbox、Pixeldrain、GoFile、MediaFire のリンクにも対応し、ダウンロードしたすべてをオフラインで見られるライブラリと専用のブラウザ拡張機能を備え、ダウンロードサイズは 54〜82 MB から約 6 MB になりました。公式ビルドは [Ko-fi](https://ko-fi.com/izeno) で入手できます。
 >
 > KemonoDownloader は引き続き公開され、オープンソースのままですが、新機能やサイト対応の更新は行われません。移行の理由と両アプリの比較は [Pawchive Downloader への移行](#moving-to-pawchive-downloader) をご覧ください。
 
@@ -103,7 +103,7 @@ KemonoDownloader は Kemono 用の小さな PyQt6 アプリとして始まり、
 
 Pawchive Downloader は、KemonoDownloader が導入した節度あるリクエスト制限など、KemonoDownloader の良いところを引き継ぎ、これまでなかった機能を加えています。
 
-- **ずっと小さくネイティブ:** Windows のダウンロードは約 6 MB。Windows 用のセットアップインストーラー、MSI、ポータブル版、Apple Silicon と Intel の Mac 用のユニバーサル DMG がひとつ、Linux 用の AppImage、deb、rpm があります。
+- **ずっと小さくネイティブ:** Windows のダウンロードは約 6 MB。Windows 用のセットアップインストーラー、MSI、ポータブル版、Apple Silicon と Intel の Mac 用のユニバーサル DMG がひとつ、Linux 用の AppImage、deb、rpm、Android（8.0 以降、64 ビットと 32 ビットの ARM）用の APK があります。
 - **3 つのサイト以上に:** 投稿で共有された Mega（お使いのコンピューター上で復号）、Google Drive、Dropbox、Pixeldrain、GoFile、MediaFire のファイルも投稿と一緒にダウンロードされ、ZIP アーカイブは投稿に書かれたパスワードで展開できます。
 - **止まらないダウンロード:** すべてのファイルは一時停止、接続の切断、再起動のあとも続きから再開され、サイトの SHA-256 で検証され、失敗したときはあとで自動的に再試行されます。Kemono と Coomer のメディアサーバーが落ちていることはダウンロード前に検出され、キャンセル、代わりにサムネイル、あとで完全なファイルをダウンロード、から選べます。
 - **クリエイターを追いかける:** 名前でのクリエイター検索、新しい投稿を確認して自動でダウンロードもできるウォッチリスト、既読マーク、統計、そしてディスクから削除したファイルの自動での再ダウンロード。
@@ -117,12 +117,12 @@ Pawchive Downloader は、KemonoDownloader が導入した節度あるリクエ�
 
 ### KemonoDownloader と Pawchive Downloader の比較 <a name="kemonodownloader-and-pawchive-downloader-compared"></a>
 
-| | KemonoDownloader 5.16.0（レガシー） | Pawchive Downloader 2.1.2 |
+| | KemonoDownloader 5.16.0（レガシー） | Pawchive Downloader 2.3.0 |
 | :--- | :--- | :--- |
 | **状態** | 最終リリース。深刻な不具合がない限り修正なし | 活発に開発中 |
 | **開発技術** | Python と PyQt6 | Rust と Svelte（Tauri）、ネイティブアプリ |
-| **Windows のダウンロード** | ポータブル EXE 54 MB、MSI 82 MB | セットアップ 5.6 MB、ポータブル 7.2 MB（zip） |
-| **インストーラー** | MSI、ポータブル EXE、Apple Silicon 用と Intel 用の DMG、deb、rpm、Arch パッケージ | セットアップ EXE、MSI、ポータブル、ユニバーサル DMG、AppImage、deb、rpm |
+| **Windows のダウンロード** | ポータブル EXE 54 MB、MSI 82 MB | セットアップ 5.9 MB、ポータブル 7.5 MB（zip） |
+| **インストーラー** | MSI、ポータブル EXE、Apple Silicon 用と Intel 用の DMG、deb、rpm、Arch パッケージ | セットアップ EXE、MSI、ポータブル、ユニバーサル DMG、AppImage、deb、rpm、Android 用 APK |
 | **サイト** | Kemono、Coomer、Pawchive | Kemono、Coomer、Pawchive、さらに旧 kemono.su と coomer.su のリンク |
 | **クリエイターを探す** | リンクを貼り付け | リンクを貼り付けるか、名前でクリエイターを検索（Pawchive だけで約 100,000 人） |
 | **ダウンロードの前に** | 投稿のファイルをプレビュー付きで一覧、クリエイターの投稿を一覧 | サムネイル付きの投稿、バナーと連携アカウント付きのクリエイター、サイトごとの最近の投稿を閲覧し、戻る・進むに対応。ズームと全画面対応の画像・動画ビューアー |
@@ -141,20 +141,21 @@ Pawchive Downloader は、KemonoDownloader が導入した節度あるリクエ�
 | **ウォッチリスト** | なし | 定期チェック、通知、自動ダウンロード |
 | **履歴とお気に入り** | あり | あり。さらに統計と、削除・移動されたファイルのチェック |
 | **ダウンロードを見返す** | フォルダーを開く | クリエイターと投稿ごとのオフラインライブラリ。ズーム、全画面、スライドショー、動画再生 |
+| **手元のファイルの整理** | なし | ツールの「ダウンロード済みファイルを整理」で、KemonoDownloader や他のダウンローダーで保存したファイルも設定のフォルダー名とファイル名に合わせて名前を変えて移動。SHA-256 で判別し、すべての移動を事前に表示、上書きなし、実行は元に戻せる |
 | **ブラウザ拡張機能** | 単一の投稿向けの独立した拡張機能（更新終了） | Chrome、Edge、Firefox 向けの[専用の拡張機能](https://github.com/VoxDroid/PawchiveDownloader-BrowserExtension)。アプリとペアリング |
 | **バックグラウンドでの動作** | なし | トレイ、サインイン時に起動、通知、完了後に終了・スリープ・シャットダウン |
 | **スケジュールと制限** | なし | ダウンロード時間帯（夜間など）、速度制限、空き容量の保護、スリープ防止 |
 | **プロキシと Tor** | カスタムプロキシまたは Tor（検証済みの Tor を内蔵ダウンロード） | システムプロキシ、カスタム HTTP・HTTPS・SOCKS5 プロキシ、または Tor |
 | **ポータブルモードとバックアップ** | ポータブル EXE。設定はユーザーアカウントに保存 | プログラムの隣の `data` フォルダー。設定、ウォッチリスト、お気に入り、履歴のバックアップと復元 |
 | **言語** | 4 | 9 |
-| **テーマ** | ダークテーマ 5 種 | ライトを含む 6 種のテーマ、システムに合わせる、アクセントカラー。画面共有用のぼかし |
+| **テーマ** | ダークテーマ 5 種 | ライトを含む 6 種のテーマ、システムに合わせる、アクセントカラー。手描き風のスタイル 6 種（夜のインク、スケッチブック、リソグラフ、設計図、ネオン、ステッカー）。画面共有用のぼかし |
 
 ### KemonoDownloader の今後 <a name="what-happens-to-kemonodownloader"></a>
 
 - ソースコード、リリース、5.16.0 のビルドは引き続き公開され、サイトが動作を壊すような変更をしない限り、アプリは動き続けます。
 - 新機能やサイト対応の更新はありません。Issue やプルリクエストは確認されることがありますが、深刻な不具合でない限り修正される可能性は低いです。
 - Ko-fi の月額サポーターは、サポートの一部として Pawchive Downloader のビルドを受け取れます。
-- 乗り換えるには、Pawchive Downloader をインストールして同じダウンロードフォルダーを指定してください。2 つのアプリは設定、履歴、お気に入りを別々に保存するため、自動的に引き継がれるものはありません。
+- 乗り換えるには、Pawchive Downloader をインストールして同じダウンロードフォルダーを指定してください。2 つのアプリは設定、履歴、お気に入りを別々に保存するため、これらは引き継がれません。そのあと Pawchive Downloader のツールにある「ダウンロード済みファイルを整理」で、KemonoDownloader のダウンロードを Pawchive Downloader のフォルダー名とファイル名に整理できます。何かが起きる前にすべての移動が表示され、ファイルが上書きされることはなく、実行は元に戻せます。
 
 ## 重要なお知らせ <a name="important-notices"></a>
 

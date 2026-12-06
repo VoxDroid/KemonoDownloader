@@ -91,7 +91,7 @@
 > [!IMPORTANT]
 > **KemonoDownloader는 이제 레거시 프로젝트입니다. 버전 5.16.0이 마지막 릴리스입니다.**
 >
-> 후속 프로젝트는 **[Pawchive Downloader](https://github.com/VoxDroid/PawchiveDownloader)**로, Windows, macOS, Linux용 네이티브 데스크톱 앱으로 처음부터 새로 만들어졌습니다. KemonoDownloader처럼 Pawchive, Kemono, Coomer에서 다운로드하고, 게시물에서 공유한 Mega, Google Drive, Dropbox, Pixeldrain, GoFile, MediaFire 링크도 따라가며, 다운로드한 모든 것을 오프라인으로 보는 라이브러리와 전용 브라우저 확장 프로그램을 갖추고, 다운로드 크기는 54~82 MB 대신 약 6 MB입니다. 공식 빌드는 [Ko-fi](https://ko-fi.com/izeno)에서 받을 수 있습니다.
+> 후속 프로젝트는 **[Pawchive Downloader](https://github.com/VoxDroid/PawchiveDownloader)**로, Windows, macOS, Linux용 네이티브 데스크톱 앱으로 처음부터 새로 만들어졌고, Android 휴대폰과 태블릿에서도 실행됩니다. KemonoDownloader처럼 Pawchive, Kemono, Coomer에서 다운로드하고, 게시물에서 공유한 Mega, Google Drive, Dropbox, Pixeldrain, GoFile, MediaFire 링크도 따라가며, 다운로드한 모든 것을 오프라인으로 보는 라이브러리와 전용 브라우저 확장 프로그램을 갖추고, 다운로드 크기는 54~82 MB 대신 약 6 MB입니다. 공식 빌드는 [Ko-fi](https://ko-fi.com/izeno)에서 받을 수 있습니다.
 >
 > KemonoDownloader는 계속 공개되고 오픈 소스로 남지만, 새 기능이나 사이트 대응 업데이트는 없습니다. 이전하는 이유와 두 앱의 비교는 [Pawchive Downloader로 이전하기](#moving-to-pawchive-downloader)를 참고하세요.
 
@@ -103,7 +103,7 @@ KemonoDownloader는 Kemono용 작은 PyQt6 앱으로 시작해 릴리스마다 �
 
 Pawchive Downloader는 KemonoDownloader가 도입한 절제된 요청 제한 등 KemonoDownloader의 장점을 이어받고, 그동안 없던 기능을 더했습니다.
 
-- **훨씬 작고 네이티브:** Windows 다운로드는 약 6 MB이며, Windows용 설치 프로그램, MSI, 포터블 빌드, Apple Silicon과 Intel Mac용 유니버설 DMG 하나, Linux용 AppImage, deb, rpm이 있습니다.
+- **훨씬 작고 네이티브:** Windows 다운로드는 약 6 MB이며, Windows용 설치 프로그램, MSI, 포터블 빌드, Apple Silicon과 Intel Mac용 유니버설 DMG 하나, Linux용 AppImage, deb, rpm, Android(8.0 이상, 64비트와 32비트 ARM)용 APK가 있습니다.
 - **세 사이트를 넘어:** 게시물에서 공유한 Mega(사용자의 컴퓨터에서 복호화), Google Drive, Dropbox, Pixeldrain, GoFile, MediaFire의 파일도 게시물과 함께 다운로드되며, ZIP 압축 파일은 게시물에 적힌 비밀번호로 풀 수 있습니다.
 - **멈추지 않는 다운로드:** 모든 파일은 일시 정지, 연결 끊김, 재시작 후에도 이어서 받고, 사이트의 SHA-256으로 검증되며, 실패하면 나중에 자동으로 다시 시도합니다. Kemono와 Coomer의 미디어 서버가 다운된 것을 다운로드 전에 알아채고, 취소, 대신 썸네일, 나중에 원본 파일을 대기열에 추가 중에서 고를 수 있습니다.
 - **크리에이터 따라가기:** 이름으로 크리에이터 검색, 새 게시물을 확인하고 자동으로 다운로드도 하는 관심 목록, 읽음 표시, 통계, 그리고 디스크에서 지운 파일의 자동 재다운로드.
@@ -117,12 +117,12 @@ Pawchive Downloader는 KemonoDownloader가 도입한 절제된 요청 제한 등
 
 ### KemonoDownloader와 Pawchive Downloader 비교 <a name="kemonodownloader-and-pawchive-downloader-compared"></a>
 
-| | KemonoDownloader 5.16.0 (레거시) | Pawchive Downloader 2.1.2 |
+| | KemonoDownloader 5.16.0 (레거시) | Pawchive Downloader 2.3.0 |
 | :--- | :--- | :--- |
 | **상태** | 마지막 릴리스. 심각한 문제가 아니면 수정 없음 | 활발히 개발 중 |
 | **개발 기술** | Python과 PyQt6 | Rust와 Svelte(Tauri), 네이티브 앱 |
-| **Windows 다운로드** | 포터블 EXE 54 MB, MSI 82 MB | 설치 프로그램 5.6 MB, 포터블 7.2 MB(zip) |
-| **설치 프로그램** | MSI, 포터블 EXE, Apple Silicon용과 Intel용 DMG, deb, rpm, Arch 패키지 | 설치 EXE, MSI, 포터블, 유니버설 DMG, AppImage, deb, rpm |
+| **Windows 다운로드** | 포터블 EXE 54 MB, MSI 82 MB | 설치 프로그램 5.9 MB, 포터블 7.5 MB(zip) |
+| **설치 프로그램** | MSI, 포터블 EXE, Apple Silicon용과 Intel용 DMG, deb, rpm, Arch 패키지 | 설치 EXE, MSI, 포터블, 유니버설 DMG, AppImage, deb, rpm, Android APK |
 | **사이트** | Kemono, Coomer, Pawchive | Kemono, Coomer, Pawchive, 그리고 예전 kemono.su와 coomer.su 링크 |
 | **크리에이터 찾기** | 링크 붙여넣기 | 링크 붙여넣기 또는 이름으로 크리에이터 검색(Pawchive에서만 약 100,000명) |
 | **다운로드 전에** | 게시물의 파일을 미리보기와 함께 나열, 크리에이터의 게시물 나열 | 썸네일이 있는 게시물, 배너와 연결된 계정이 있는 크리에이터, 사이트별 최근 게시물을 둘러보며 뒤로·앞으로 이동. 확대와 전체 화면을 지원하는 이미지·동영상 뷰어 |
@@ -141,20 +141,21 @@ Pawchive Downloader는 KemonoDownloader가 도입한 절제된 요청 제한 등
 | **관심 목록** | 없음 | 예약된 확인, 알림, 자동 다운로드 |
 | **기록과 즐겨찾기** | 있음 | 있음. 통계와 지우거나 옮긴 파일 확인도 포함 |
 | **다운로드 다시 보기** | 폴더 열기 | 크리에이터와 게시물별 오프라인 라이브러리. 확대, 전체 화면, 슬라이드쇼, 동영상 재생 |
+| **이미 있는 파일 정리** | 없음 | 도구의 "다운로드한 파일 정리"로 KemonoDownloader나 다른 다운로더로 저장한 파일까지 설정의 폴더와 파일 이름에 맞춰 이름을 바꾸고 옮김. SHA-256으로 알아보고, 모든 이동을 먼저 보여 주며, 덮어쓰지 않고, 실행을 되돌릴 수 있음 |
 | **브라우저 확장 프로그램** | 개별 게시물용 독립 확장 프로그램(더 이상 업데이트되지 않음) | Chrome, Edge, Firefox용 [전용 확장 프로그램](https://github.com/VoxDroid/PawchiveDownloader-BrowserExtension). 앱과 페어링 |
 | **백그라운드 실행** | 없음 | 트레이, 로그인 시 시작, 알림, 완료 후 종료·절전·시스템 종료 |
 | **예약과 제한** | 없음 | 다운로드 시간대(예: 밤), 속도 제한, 여유 공간 보호, 절전 방지 |
 | **프록시와 Tor** | 사용자 지정 프록시 또는 Tor(검증된 Tor 내장 다운로드) | 시스템 프록시, 사용자 지정 HTTP·HTTPS·SOCKS5 프록시, 또는 Tor |
 | **포터블 모드와 백업** | 포터블 EXE. 설정은 사용자 계정에 저장 | 프로그램 옆의 `data` 폴더. 설정, 관심 목록, 즐겨찾기, 기록의 백업과 복원 |
 | **언어** | 4 | 9 |
-| **테마** | 다크 테마 5개 | 라이트를 포함한 테마 6개, 시스템에 맞춤, 강조 색상. 화면 공유를 위한 흐림 효과 |
+| **테마** | 다크 테마 5개 | 라이트를 포함한 테마 6개, 시스템에 맞춤, 강조 색상. 손그림 스타일 6개(밤의 잉크, 스케치북, 리소 인쇄, 청사진, 네온, 스티커). 화면 공유를 위한 흐림 효과 |
 
 ### KemonoDownloader는 어떻게 되나요 <a name="what-happens-to-kemonodownloader"></a>
 
 - 소스 코드, 릴리스, 5.16.0 빌드는 계속 공개되며, 사이트가 동작을 깨뜨리는 방식으로 바뀌지 않는 한 앱은 계속 작동합니다.
 - 새 기능이나 사이트 대응 업데이트는 없습니다. 이슈와 풀 리퀘스트는 확인할 수도 있지만, 심각한 문제가 아니면 수정될 가능성은 낮습니다.
 - Ko-fi 월간 후원자는 후원의 일부로 Pawchive Downloader 빌드를 받습니다.
-- 옮기려면 Pawchive Downloader를 설치하고 같은 다운로드 폴더를 지정하세요. 두 앱은 설정, 기록, 즐겨찾기를 따로 보관하므로 자동으로 옮겨지는 것은 없습니다.
+- 옮기려면 Pawchive Downloader를 설치하고 같은 다운로드 폴더를 지정하세요. 두 앱은 설정, 기록, 즐겨찾기를 따로 보관하므로 이것들은 옮겨지지 않습니다. 그다음 Pawchive Downloader의 도구에서 "다운로드한 파일 정리"를 사용하면 KemonoDownloader의 다운로드를 Pawchive Downloader의 폴더와 파일 이름에 맞게 정리할 수 있습니다. 무엇이든 일어나기 전에 모든 이동을 보여 주고, 파일을 덮어쓰지 않으며, 실행을 되돌릴 수 있습니다.
 
 ## 중요 공지 <a name="important-notices"></a>
 
